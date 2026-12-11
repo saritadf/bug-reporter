@@ -1,0 +1,21 @@
+{
+  "note": "Generated from service/lib/secrets.ts. Both service and bot tests must accept these values.",
+  "masterSecret": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+  "developerId": "7f3c2a1e-0b4d-4c8e-9a6f-1d2e3f405162",
+  "aiKey": "sk-test-contract-0000000000000000wxyz",
+  "encryptedAiKey": {
+    "ciphertext": "KPsui47FF2SgQeEGUTEc7GoqNTRJDYH/qiqVPTrko2qarK/TTQ==",
+    "iv": "TeXNNb5UlPG1u8Ha",
+    "authTag": "S18hiItS7uOcO3b5BKD/Lg=="
+  },
+  "grant": {
+    "claims": {
+      "projectId": "gramo",
+      "developerId": "7f3c2a1e-0b4d-4c8e-9a6f-1d2e3f405162",
+      "reportId": "r-test-1",
+      "channelId": "C0TESTCHAN1",
+      "expiresAtMs": 4102444800000
+    },
+    "token": "v2.gramo.7f3c2a1e-0b4d-4c8e-9a6f-1d2e3f405162.r-test-1.C0TESTCHAN1.4102444800000.2rhqo_B5LK_q1KJBZ79eb6a-Lw9nV0fkxxIbYCI89ZQ"
+  }
+}

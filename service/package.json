@@ -1,0 +1,22 @@
+{
+  "name": "bug-reporter-service",
+  "private": true,
+  "type": "module",
+  "description": "Shared bug reporter API (Vercel Functions): reports to Slack, developer AI keys, signed fix grants.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vitest run -c vitest.e2e.config.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.0",
+    "pg": "^8.16.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

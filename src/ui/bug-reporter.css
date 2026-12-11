@@ -1,0 +1,632 @@
+/*
+ * Bug reporter styles. Colors come only from host design tokens (Gramo: src/styles/tokens.css),
+ * with fallbacks so the feature still renders elsewhere. Sizes in rem so text scaling works.
+ * Mobile (< 640px): bottom sheet with grabber. Wider: centered dialog.
+ */
+
+.br-root {
+  --br-surface: var(--color-bg-secondary, #ffffff);
+  --br-field: var(--color-bg-primary, #f2f2f2);
+  --br-text: var(--color-text-primary, #1c1c1e);
+  --br-muted: var(--color-neutral-500, #636366);
+  --br-border: var(--color-border, rgba(0, 0, 0, 0.08));
+  --br-border-strong: var(--color-border-strong, rgba(0, 0, 0, 0.12));
+  --br-cta-bg: var(--color-bg-cta, #1c1c1e);
+  --br-cta-text: var(--color-text-inverse, #ffffff);
+  --br-danger: var(--color-danger, #ff3b30);
+  --br-success: var(--color-success, #34c759);
+  --br-info: var(--color-primary, #007aff);
+  --br-link: var(--color-text-link, #007aff);
+  --br-focus: var(--color-primary, #007aff);
+  --br-disabled-opacity: var(--opacity-disabled, 0.4);
+  --br-gap: 0.75rem;
+  --br-radius: 0.875rem;
+
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  background: rgb(0 0 0 / 0.45);
+  color: var(--br-text);
+  font-family: var(--font-family-body, system-ui, -apple-system, sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  animation: br-fade-in 160ms ease-out;
+}
+
+/* Muted text stays >= 4.5:1 in light and dark: mixed from the theme's own text/surface pair. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .br-root {
+    --br-muted: color-mix(in srgb, var(--br-text) 70%, var(--br-surface));
+  }
+}
+
+.br-root *,
+.br-root *::before,
+.br-root *::after {
+  box-sizing: border-box;
+}
+
+.br-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(35rem, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  background: var(--br-surface);
+  border: 1px solid var(--br-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-lg, 0 24px 60px rgb(0 0 0 / 0.25));
+  animation: br-pop-in 200ms ease-out;
+}
+
+.br-dialog--dragging {
+  transition: none;
+}
+
+.br-dialog--settling {
+  transition: transform 200ms ease-out;
+}
+
+.br-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 44pt-tall drag target; the visible pill stays small. */
+.br-grabber {
+  display: none;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  height: 2.75rem;
+  margin-bottom: -1.25rem;
+  position: relative;
+  z-index: 1;
+  touch-action: none;
+  cursor: grab;
+}
+
+.br-grabber::before {
+  content: '';
+  width: 2.25rem;
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: var(--br-border-strong);
+}
+
+.br-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--br-gap);
+  padding: 1rem 1rem 0.75rem 1.125rem;
+}
+
+.br-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.br-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--br-border-strong);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--br-muted);
+}
+
+.br-body {
+  display: grid;
+  gap: var(--br-gap);
+  padding: 0 1.125rem 1.125rem;
+}
+
+.br-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--br-gap);
+  flex-shrink: 0;
+  padding: 0.75rem 1.125rem;
+  border-top: 1px solid var(--br-border);
+  background: var(--br-surface);
+}
+
+/* Text */
+.br-muted {
+  color: var(--br-muted);
+}
+
+.br-text-caption {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.br-text-small {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.br-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.br-section-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--br-muted);
+}
+
+.br-link {
+  color: var(--br-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Containers */
+.br-card {
+  padding: 0.75rem;
+  border-radius: var(--br-radius);
+  background: var(--br-field);
+}
+
+.br-ai {
+  display: grid;
+  gap: var(--br-gap);
+  padding: 0.875rem;
+  border-radius: var(--br-radius);
+  border: 1px solid var(--br-border-strong);
+  background: var(--br-field);
+}
+
+.br-ai__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.br-model-card {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--br-accent, var(--br-border-strong));
+  background: var(--br-surface);
+}
+
+.br-model-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.br-accent-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--br-accent, currentColor);
+}
+
+.br-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--br-gap);
+}
+
+.br-row--between {
+  justify-content: space-between;
+}
+
+.br-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr));
+  gap: var(--br-gap);
+}
+
+/* Option groups side by side only when each segment keeps whole words. */
+.br-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--br-gap);
+}
+
+/* Banners: text always in the primary text color; the icon carries the tone. */
+.br-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--br-field);
+  border: 1px solid var(--br-border);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.br-banner__icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.br-banner--error .br-banner__icon {
+  color: var(--br-danger);
+}
+
+.br-banner--success .br-banner__icon {
+  color: var(--br-success);
+}
+
+.br-banner--info .br-banner__icon {
+  color: var(--br-info);
+}
+
+/* Fields: 16px minimum so iOS Safari does not zoom on focus. */
+.br-field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--br-border-strong);
+  border-radius: 0.75rem;
+  background: var(--br-surface);
+  color: var(--br-text);
+  font: inherit;
+  font-size: max(16px, 1rem);
+  line-height: 1.4;
+}
+
+textarea.br-field {
+  resize: vertical;
+}
+
+select.br-field {
+  cursor: pointer;
+}
+
+.br-field::placeholder {
+  color: var(--br-muted);
+  opacity: 1;
+}
+
+.br-field:focus-visible,
+.br-btn:focus-visible,
+.br-segment:focus-visible,
+.br-thumb__open:focus-visible {
+  outline: 2px solid var(--br-focus);
+  outline-offset: 2px;
+}
+
+.br-field:disabled {
+  opacity: var(--br-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Buttons: 44pt targets with pressed, disabled and focus states. */
+.br-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--br-border-strong);
+  border-radius: 0.75rem;
+  background: var(--br-surface);
+  color: var(--br-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.br-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+.br-btn:disabled {
+  opacity: var(--br-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.br-btn--primary {
+  border-color: transparent;
+  background: var(--br-cta-bg);
+  color: var(--br-cta-text);
+}
+
+.br-btn--danger {
+  color: var(--br-danger);
+}
+
+.br-btn--icon {
+  width: 2.75rem;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--br-muted);
+}
+
+.br-btn--end {
+  justify-self: end;
+}
+
+/* Segmented control (radio group). Selection = border + weight + check, not color alone. */
+.br-segmented {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--br-segment-min, 6rem), 1fr));
+  gap: 0.5rem;
+}
+
+.br-segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--br-border-strong);
+  border-radius: 999px;
+  background: var(--br-surface);
+  color: var(--br-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.br-segment:active {
+  transform: scale(0.97);
+}
+
+.br-segment[aria-checked='true'] {
+  border-color: var(--br-accent, var(--br-text));
+  box-shadow: inset 0 0 0 1px var(--br-accent, var(--br-text));
+  font-weight: 700;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .br-segment[aria-checked='true'] {
+    background: color-mix(in srgb, var(--br-accent, var(--br-text)) 12%, var(--br-surface));
+  }
+}
+
+.br-segment__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--br-accent, currentColor);
+}
+
+/* Checkbox row */
+.br-check {
+  display: flex;
+  align-items: center;
+  gap: var(--br-gap);
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.br-check input {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex-shrink: 0;
+  accent-color: var(--br-cta-bg);
+}
+
+/* Screenshots */
+.br-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+  gap: var(--br-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--br-border);
+  background: var(--br-surface);
+}
+
+.br-thumb__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.br-thumb__open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.br-thumb__remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.br-thumb__remove-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--br-surface);
+  color: var(--br-text);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.br-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1rem;
+  border: 1px dashed var(--br-border-strong);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--br-muted);
+}
+
+/* Full-size screenshot preview: covers the dialog itself (no second modal on top). */
+.br-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--br-surface);
+  animation: br-fade-in 160ms ease-out;
+}
+
+.br-preview__bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem;
+}
+
+.br-preview__image {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 0 1rem 1rem;
+  object-fit: contain;
+}
+
+.br-spin {
+  animation: br-spin 0.9s linear infinite;
+}
+
+/* Bottom sheet on phones */
+@media (max-width: 639.98px) {
+  .br-root {
+    align-items: flex-end;
+    padding: max(0.75rem, env(safe-area-inset-top)) 0 0;
+  }
+
+  .br-dialog {
+    width: 100%;
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    animation: br-sheet-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .br-grabber {
+    display: flex;
+  }
+
+  .br-header {
+    padding-top: 0.5rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  .br-body {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .br-footer {
+    padding: 0.75rem max(1rem, env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+  }
+
+  .br-footer .br-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@keyframes br-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes br-pop-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes br-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes br-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Reduce Motion: no slides, zooms or press scaling; activity indicators keep spinning (as on iOS). */
+@media (prefers-reduced-motion: reduce) {
+  .br-root,
+  .br-dialog,
+  .br-preview {
+    animation: none;
+  }
+
+  .br-dialog--settling {
+    transition: none;
+  }
+
+  .br-btn,
+  .br-segment {
+    transition: none;
+  }
+
+  .br-btn:active:not(:disabled),
+  .br-segment:active {
+    transform: none;
+  }
+}

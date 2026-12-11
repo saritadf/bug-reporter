@@ -1,0 +1,9 @@
+node_modules
+service/e2e/.build
+service/node_modules
+service/.vercel
+bot/.venv
+__pycache__
+.env
+.env.*
+!.env.example
